@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Kanalları</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        h1::before {
+            content: '✈️';
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 10px #0088cc);
+        }
+
+        .telegram-badge {
+            background: #0088cc;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px -5px #0088cc80;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .text-modern {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 25px;
+            color: white;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .text-modern a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: rgba(0, 212, 255, 0.1);
+            transition: 0.3s;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        .text-modern a:hover {
+            background: #0088cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #0088cc;
+        }
+
+        .text-modern a::after {
+            content: ' ↗';
+            font-size: 0.9rem;
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .telegram-link {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 18px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .telegram-link:hover {
+            background: #0088cc;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 30px -10px #00000080;
+            border-color: transparent;
+        }
+
+        .link-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+        }
+
+        .link-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .category-chip {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stats-mini {
+            display: flex;
+            gap: 20px;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .message-mini {
+            background: linear-gradient(145deg, #0088cc20, #00d4ff20);
+            border-radius: 20px;
+            padding: 15px 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #0088cc40;
+            margin: 25px 0;
+        }
+
+        .message-mini a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 2px solid #0088cc;
+        }
+
+        footer {
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 20px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Telegram Kanalları</h1>
+        
+        <span class="telegram-badge">✈️ 50+ Kanal • 100K+ Üzv</span>
+
+        <!-- Mətn fraqmenti 1 -->
+        <div class="text-modern">
+            🌟 <strong>Ən populyar kanallar:</strong> 
+            <a href="https://t.me/aznews">AzNews</a> son xəbərlər, 
+            <a href="https://t.me/techzone">TechZone</a> texnologiya,
+            <a href="https://t.me/azmusiqi">AzMusiqi</a> isə ən yeni mahnılar üçün ideal seçimdir.
+        </div>
+
+        <!-- Linklər -->
+        <div class="link-grid">
+            <a href="https://t.me/azfilm" class="telegram-link">
+                <span class="link-icon">🎬</span>
+                <span class="link-title">Film & Serial</span>
+            </a>
+            <a href="https://t.me/azkitab" class="telegram-link">
+                <span class="link-icon">📚</span>
+                <span class="link-title">Kitablar</span>
+            </a>
+            <a href="https://t.me/azproqram" class="telegram-link">
+                <span class="link-icon">💻</span>
+                <span class="link-title">Proqramçılar</span>
+            </a>
+            <a href="https://t.me/azoyun" class="telegram-link">
+                <span class="link-icon">🎮</span>
+                <span class="link-title">Oyun</span>
+            </a>
+            <a href="https://t.me/aztravel" class="telegram-link">
+                <span class="link-icon">✈️</span>
+                <span class="link-title">Səyahət</span>
+            </a>
+            <a href="https://t.me/azsaglamliq" class="telegram-link">
+                <span class="link-icon">🏥</span>
+                <span class="link-title">Sağlamlıq</span>
+            </a>
+        </div>
+
+        <!-- Mətn fraqmenti 2 -->
+        <div class="text-modern">
+            💼 <strong>İş və karyera:</strong> 
+            <a href="https://t.me/azis">Azİş</a> günlük vakansiyalar,
+            <a href="https://t.me/azfreelance">AzFreelance</a> distant işlər,
+            <a href="https://t.me/azkariyera">Kariyera</a> təlim və kurslar.
+        </div>
+
+        <!-- Statistikalar -->
+        <div class="stats-mini">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">KANAL</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100K+</div>
+                <div class="stat-label">ÜZV</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">GÜNLÜK POST</div>
+            </div>
+        </div>
+
+        <!-- Mətn fraqmenti 3 -->
+        <div class="text-modern">
+            🎓 <strong>Təhsil qrupları:</strong> 
+            <a href="https://t.me/azlearning">AzLearning</a> dərs materialları,
+            <a href="https://t.me/azenglish">İngilis dili</a> kursları,
+            <a href="https://t.me/azcoding">Coding AZ</a> proqramlaşdırma dərsləri.
+        </div>
+
+        <!-- Söhbət qrupları -->
+        <div class="link-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <a href="https://t.me/azchat" class="telegram-link">
+                <span class="link-icon">💬</span>
+                <span class="link-title">Ümumi Söhbət</span>
+                <span class="category-chip">10K üzv</span>
+            </a>
+            <a href="https://t.me/azdevchat" class="telegram-link">
+                <span class="link-icon">👨‍💻</span>
+                <span class="link-title">Dev Chat</span>
+                <span class="category-chip">5K üzv</span>
+            </a>
+        </div>
+
+        <!-- Mesaj -->
+        <div class="message-mini">
+            <span style="font-size: 1.8rem;">📢</span>
+            <span>Kanalınızı əlavə etmək üçün <a href="https://t.me/azadmin">@azadmin</a></span>
+        </div>
+
+        <!-- Mətn fraqmenti 4 -->
+        <div class="text-modern" style="margin-bottom: 10px;">
+            🎯 <strong>Gündəlik paylaşımlar:</strong> 
+            <a href="https://t.me/azxəbər">Xəbərlər</a> 
+            <a href="https://t.me/azhava">Hava proqnozu</a>
+            <a href="https://t.me/azvalyuta">Valyuta</a>
+            <a href="https://t.me/azidman">İdman</a>
+        </div>
+
+        <footer>
+            © 2026 Telegram Kanalları • Bütün linklər aktivdir
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(!confirm('Telegrama keçid?')) e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
